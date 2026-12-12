@@ -1,0 +1,14 @@
+[build]
+  base = "materialious"
+  command = "npm install --legacy-peer-deps --include=dev && npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "24"
+  NPM_FLAGS = "--legacy-peer-deps"
+
+# Single-page app: send every unknown route to the app shell so client-side routing works
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
